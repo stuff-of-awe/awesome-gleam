@@ -132,17 +132,19 @@ Websites with Gleam related content.
 
   case argv.load().arguments == ["check"] {
     True -> {
-      io.println("Checking README")
-      let assert Ok(current) = simplifile.read("README.md")
+      io.println("Checking generated package catalogue")
+      let assert Ok(current) =
+        simplifile.read(".machine_readable/gleam-catalogue.md")
       case current == markdown {
         True -> Nil
         False ->
-          panic as "README is out of sync with packages/*.toml config files"
+          panic as "Generated package catalogue is out of sync with packages/*.toml config files"
       }
     }
     False -> {
-      io.println("Writing README")
-      let assert Ok(_) = simplifile.write("README.md", markdown)
+      io.println("Writing generated package catalogue")
+      let assert Ok(_) =
+        simplifile.write(".machine_readable/gleam-catalogue.md", markdown)
       Nil
     }
   }
