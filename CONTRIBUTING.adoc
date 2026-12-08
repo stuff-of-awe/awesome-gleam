@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MPL-2.0
+= Contributing
+
+The curated list is maintained in `README.adoc`. Keep its descriptions concise,
+verify links, and follow the contribution guidance in that file. Do not replace
+it with generated package metadata.
+
+The `packages/*.toml` files feed a separate generated catalogue at
+`.machine_readable/gleam-catalogue.md`. After changing package metadata, run
+`gleam run`, then `gleam run check`, `gleam test`, and
+`gleam format --check src test`. Commit the generated catalogue with its source
+changes. This catalogue records the existing package configuration; inclusion
+there does not add an entry to the curated list.
+
+The content list retains the CC0-1.0 dedication declared in README.adoc.
+Tooling and governance retain their existing licensing declarations.
